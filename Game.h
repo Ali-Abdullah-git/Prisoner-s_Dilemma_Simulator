@@ -14,6 +14,10 @@
 
 #define DAMAGE_PER_TICK 0.5f
 #define MAX_HEALTH 300.0f
+#define DEFAULT_HEALTH 100.0f
+#define MAX_POPULATION 100
+#define SPEED_MULTIPLIER 10
+#define MAX_EQUILIBRIUM_TICKS 300
 
 class Game
 {
@@ -24,14 +28,19 @@ private:
 	int agent_radius;
 	float agent_speed;
 
+	bool equilibiumReached;
+	int popLastTick;
+	int equilibriumTickCounter;
+
 	void InitializeAgents();
 
 public:
 	Game(float x_begin, float y_begin, float x_end, float y_end, int ag_rad, float ag_speed);
 	~Game();
-	//void addAgent(Agent* agent);
 	void update();
 	void draw() const;
 	int getCount(String strat) const;
+	bool isEquilibriumReached() const;
+	void displayResults() const;
 };
 

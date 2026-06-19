@@ -9,5 +9,7 @@ public:
     Grudger();
     bool makeMove() final;
     void softReset() final;
+
+    Strategy* getCopy() const;
 };
 

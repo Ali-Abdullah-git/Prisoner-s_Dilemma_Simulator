@@ -6,5 +6,6 @@ class TitForTat :
 public:
     TitForTat();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

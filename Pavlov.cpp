@@ -10,3 +10,6 @@ void Pavlov::softReset() {
 	ReactiveStrategy::softReset();
 	lastMove = true;
 }
+Strategy* Pavlov::getCopy() const {
+	return new Pavlov();
+}

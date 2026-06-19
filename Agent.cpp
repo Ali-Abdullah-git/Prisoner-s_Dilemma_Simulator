@@ -1,5 +1,7 @@
 #include "Agent.h"
 
+const char* Agent::HistoryFile{ "history.txt" };
+
 Agent::Agent(Strategy* strat, float x_coor, float y_coor, float vel_x, float vel_y, int rad, Color _color) :
 	strategy(strat), position({ x_coor, y_coor }),
 	velocity({ vel_x, vel_y }), radius(rad), color{ _color }, cooldown{0} {}
@@ -15,10 +17,6 @@ void Agent::decreaseCooldown() {
 Strategy* Agent::getStrategy() const {
 	return strategy;
 }
-
-//Vector2 Agent::getPosition() const{
-//	return position;
-//}
 
 float Agent::getHealth() const {
 	return strategy->getPoints();
@@ -44,8 +42,6 @@ void Agent::move(float boundLeft, float boundRight, float boundTop, float boundB
 		position.y = boundTop + radius;
 		velocity.y *= -1;
 	}
-	//if (position.x >= boundRight - radius || position.x <= boundLeft + radius) velocity.x *= -1;
-	//if (position.y >= boundBottom - radius || position.y <= boundTop + radius) velocity.y *= -1;
 	position.x += velocity.x;
 	position.y += velocity.y;
 }
@@ -65,9 +61,10 @@ bool Agent::overlap(const Agent* other) const {
 
 void Agent::executeMatch(Agent* other) {
 	bool b1, b2;
+	int points1 = 0 , points2 = 0; //for history purpose
+
 	this->strategy->softReset();
 	other->strategy->softReset();
-
 
 	for (int i = 0; i < MATCH_ROUNDS; i++) {
 		b1 = this->strategy->makeMove();
@@ -75,37 +72,25 @@ void Agent::executeMatch(Agent* other) {
 
 		this->strategy->recordMove(b1, b2);
 		other->strategy->recordMove(b2, b1);
+
+		points1 += Strategy::getPayoff(b1, b2);
+		points2 += Strategy::getPayoff(b2, b1);
 	}
 
+	String msg = this->strategy->getName() + " vs " + other->strategy->getName() + " : " + points1 + " | " + points2;
+	
+	ofstream file(HistoryFile, ios::app);
+	if (file.is_open()) {
+		file << msg.c_str() << endl;
+		file.close();
+	}
 
 	this->cooldown = 120;
 	other->cooldown = 120;
 }
 
-Strategy* Agent::getStrategyCopy() const {
-	String str = this->strategy->getName();
-
-	if (str.isEqual("HardMajority"))
-		return new HardMajority();
-	if (str.isEqual("SoftMajority"))
-		return new SoftMajority();
-	if (str.isEqual("TitForTwoTats"))
-		return new TitForTwoTats();
-	if (str.isEqual("TitForTat"))
-		return new TitForTat();
-	if (str.isEqual("Grudger"))
-		return new Grudger();
-	if (str.isEqual("Pavlov"))
-		return new Pavlov();
-	if (str.isEqual("AlwaysCooperate"))
-		return new AlwaysCooperate();
-	if (str.isEqual("AlwaysDefect"))
-		return new AlwaysDefect();
-	return new Random();
-}
-
 Agent* Agent::child() const {
-	Agent* ag = new Agent(this->getStrategyCopy(), 1 * position.x, 1 * position.y, -1 * abs(velocity.x), -1 * abs(velocity.y), radius, Color{color});
+	Agent* ag = new Agent(this->strategy->getCopy(), position.x, position.y, -1 * abs(velocity.x), abs(velocity.y), radius, Color{color});
 	ag->cooldown = 120;
 	return ag;
 }

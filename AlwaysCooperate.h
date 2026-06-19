@@ -6,5 +6,6 @@ class AlwaysCooperate :
 public:
     AlwaysCooperate();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

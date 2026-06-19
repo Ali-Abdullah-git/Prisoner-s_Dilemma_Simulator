@@ -6,5 +6,6 @@ class SoftMajority :
 public:
     SoftMajority();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

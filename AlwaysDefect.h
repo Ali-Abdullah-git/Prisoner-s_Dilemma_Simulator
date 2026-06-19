@@ -6,5 +6,6 @@ class AlwaysDefect :
 public:
     AlwaysDefect();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

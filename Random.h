@@ -8,5 +8,6 @@ class Random :
 public:
     Random();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

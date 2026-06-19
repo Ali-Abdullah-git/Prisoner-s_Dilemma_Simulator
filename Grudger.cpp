@@ -11,3 +11,6 @@ void Grudger::softReset() {
 	ReactiveStrategy::softReset();
 	betrayedOnce = false;
 }
+Strategy* Grudger::getCopy() const {
+	return new Grudger();
+}

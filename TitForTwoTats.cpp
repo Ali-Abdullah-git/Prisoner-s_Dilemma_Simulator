@@ -7,3 +7,6 @@ bool TitForTwoTats::makeMove() {
 	if (s < 2) return true;
 	return history[s - 1] || history[s - 2];
 }
+Strategy* TitForTwoTats::getCopy() const {
+	return new TitForTwoTats();
+}

@@ -6,5 +6,6 @@ class HardMajority :
 public:
     HardMajority();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 

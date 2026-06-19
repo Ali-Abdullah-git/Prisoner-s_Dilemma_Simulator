@@ -6,5 +6,6 @@ class TitForTwoTats :
 public:
     TitForTwoTats();
     bool makeMove() final;
+    Strategy* getCopy() const;
 };
 
